@@ -38,8 +38,11 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
+	//todo: add the astroid image so that when you hit play, it shows up
 	public Image astroPic;
 	public Image galaxyPic;
+	public Image astroidPic;
+
 
 	public int randDY;
 
@@ -48,6 +51,9 @@ public class BasicGameApp implements Runnable {
 	public Astronaut astro;
 	//todo make a new astronaught called astro2
 	public Astronaut astro2;
+
+	//todo: make a new astroid object! called astroid1
+	public Astroid astroid1;
 
    // Main method definition
    // This is the code that runs first and automatically
@@ -69,6 +75,8 @@ public class BasicGameApp implements Runnable {
       //create (construct) the objects needed for the game and load up 
 		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
 		galaxyPic = Toolkit.getDefaultToolkit().getImage("galaxy.jpg"); //load the picture
+		astroidPic = Toolkit.getDefaultToolkit().getImage("asteroid.jpg"); //load the picture
+
 
 		astro = new Astronaut(10,100);
 		astro2 = new Astronaut(20, 50);
@@ -77,6 +85,9 @@ public class BasicGameApp implements Runnable {
 		astro.dx = 5;
 		randDY = (int)(Math.random() * 10) +1;
 		astro2.dy = randDY;
+
+		astroid1 = new Astroid(200, 500);
+
 	}// BasicGameApp()
 
    
@@ -104,6 +115,8 @@ public class BasicGameApp implements Runnable {
       //calls the move( ) code in the objects
 		astro.move();
 		astro2.move();
+		astroid1.move();
+
 		crashing();
 
 	}
@@ -193,6 +206,7 @@ public class BasicGameApp implements Runnable {
 		}
 		g.drawRect(astro.hitbox.x, astro.hitbox.y, astro.hitbox.width, astro.hitbox.height);
 		g.drawRect(astro2.hitbox.x, astro2.hitbox.y, astro2.hitbox.width, astro2.hitbox.height);
+		g.drawImage(astroidPic, astroid1.xpos, astroid1.ypos, astroid1.width, astroid1.height, null);
 
 
 		//end coding here
